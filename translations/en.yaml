@@ -1,0 +1,22 @@
+configuration:
+  ali_key:
+    name: "Alibaba Cloud AccessKey ID"
+    description: "阿里云 AccessKey ID，用于 DNS 验证"
+  ali_secret:
+    name: "Alibaba Cloud AccessKey Secret"
+    description: "阿里云 AccessKey Secret，用于 DNS 验证"
+  email:
+    name: "Email Address"
+    description: "用于证书申请的邮箱地址"
+  domains:
+    name: "Domain List"
+    description: "需要申请证书的域名列表"
+  cert_output_dir:
+    name: "Certificate Output Directory"
+    description: "证书输出目录，默认为挂载的 /ssl_certs 目录"
+  acme_server:
+    name: "ACME Server"
+    description: "证书颁发服务器，可选 letsencrypt、zerossl 或 buypass"
+  renew_days:
+    name: "Renewal Days Threshold"
+    description: "证书续期阈值天数，当证书有效期少于此天数时自动续期"

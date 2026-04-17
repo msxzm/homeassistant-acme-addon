@@ -1,0 +1,54 @@
+name: "ACME SSL Certificate Manager"
+description: "基于acme.sh的SSL证书自动申请与管理插件，支持阿里云DNS验证"
+version: "1.0.0"
+slug: "acme_ssl"
+init: false
+arch:
+  - aarch64
+  - amd64
+  - armhf
+  - armv7
+  - i386
+
+startup: once
+boot: manual
+
+# 挂载目录
+map:
+  - type: share
+    read_only: false
+    path: /ssl_certs
+
+# 配置选项
+options:
+  ali_key: ""
+  ali_secret: ""
+  email: ""
+  domains: []
+  cert_output_dir: "/ssl_certs"
+  acme_server: "letsencrypt"
+  renew_days: 60
+
+schema:
+  ali_key:
+    type: str
+    required: true
+  ali_secret:
+    type: password
+    required: true
+  email:
+    type: email
+    required: true
+  domains:
+    - domain: str
+  cert_output_dir:
+    type: str
+    default: "/ssl_certs"
+  acme_server:
+    type: str?
+    default: "letsencrypt"
+  renew_days:
+    type: int
+    default: 60
+    minimum: 30
+    maximum: 90
